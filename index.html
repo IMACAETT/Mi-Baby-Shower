@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Shower - Henry Daniel</title>
+  
+  <!-- Fuentes Google y FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Great+Vibes&family=Montserrat:wght@700;800;900&family=Playfair+Display:wght@600;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-cream: #FCF8DF;
+      --gold-accent: #D4AF37;
+      --gold-text: #C49126;
+      --honey-yellow: #F7C242;
+      --sky-blue: #CBE6EC;
+      --title-blue: #00A3DA;
+      --script-blue: #1C3380;
+      --text-dark: #4A3525;
+      --red-accent: #E24A4A;
+      
+      --font-handwriting: 'Great Vibes', cursive;
+      --font-casual: 'Caveat', cursive;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Quicksand', sans-serif;
+      --font-title: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #333333;
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* MARCO DEL TELÉFONO */
+    .viewport-frame {
+      width: 100%;
+      max-width: 414px;
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .floating-music-btn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 100;
+      background: #FFFFFF;
+      border: 2px solid var(--honey-yellow);
+      color: var(--honey-yellow);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    /* ESTILOS COMUNES DE IMÁGENES */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ==========================================================================
+       PANTALLA 1: PORTADA SOBRE CERRADO
+       ========================================================================== */
+    #pantalla1 {
+      background-image: url('fondo-portada.png'), url('fondo-portada.jpg');
+      background-size: cover;
+      background-position: center;
+      justify-content: space-between;
+      padding: 0 0 20px 0;
+      overflow: hidden;
+    }
+
+    .top-decor-row {
+      width: 100%;
+      height: 0;
+      position: relative;
+    }
+
+    /* Panal pegado a la esquina superior izquierda */
+    .top-left-honeycomb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 220px !important;      /* Aumenta a 220px (o el valor que prefieras) */
+      max-width: none !important;  /* Elimina cualquier límite de ancho previo */
+      height: auto !important;     /* Mantiene la proporción sin deformar */
+
+      /* Animación */
+      animation: pulsoPanalSuave 6s ease-in-out infinite;
+    }
+
+    /* Abeja / Panal pegado a la esquina superior derecha */
+    .top-right-bee { 
+      position: absolute;
+      top: 150px;
+      right: 0;
+      left: auto !important;
+      width: 100px;
+    }
+
+    /* 1. AGREGA ESTE BLOQUE NUEVO EN CUALQUIER PARTE DE TU CSS */
+    @keyframes serpenteoAbeja {
+      0% {
+        transform: translateX(0px);
+      }
+      25% {
+        transform: translateX(-15px); /* Movimiento a la izquierda */
+      }
+      50% {
+        transform: translateX(0px);
+      }
+      75% {
+        transform: translateX(15px);  /* Movimiento a la derecha */
+      }
+      100% {
+        transform: translateX(0px);
+      }
+    }
+
+    /* 2. SUSTITUYE TU ANTERIOR .top-right-bee POR ESTE BLOQUE */
+    .top-right-bee { 
+      position: absolute;
+      top: 35px;             /* Ajusta según lo que la bajaste */
+      right: 20px;            /* Ajusta según lo que la moviste a la izquierda */
+      width: 70px;
+      left: auto !important;
+
+      /* Propiedades de la animación agregadas */
+      animation-name: serpenteoAbeja;
+      animation-duration: 4s;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+    }
+
+    .title-header-container {
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .main-title-baby {
+      font-family: shrikhand;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 60px;
+
+      /* --- CÓDIGO PARA EL DEGRADADO --- */
+      background: radial-gradient(
+        circle,
+        #004aad 0%,    /* Color 1: Centro (Azul pastel claro) */
+        #5de0e6 35%,   /* Color 2: Azul brillante */
+        #004aad 70%,   /* Color 3: Azul medio */
+        #56d5e2 100%   /* Color 4: Bordes exteriores (Azul oscuro) */
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      /* Borde opcional para dar contraste a las letras */
+      -webkit-text-stroke: 1px #003B5C; 
+    }
+
+    .subtitle-name {
+      font-family: great vibes;
+      font-size: 2rem;
+      color: #1800ad;
+      margin-top: 0px;
+
+      /* --- EFECTO DE BRILLO CON INTENSIDAD 61 (0.61 de opacidad) --- */
+      text-shadow: 
+        0 0 10px rgba(0, 196, 255, 0.31),
+        0 0 20px rgba(0, 196, 255, 0.41);
+    }
+
+    .envelope-interactive-area {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .envelope-card {
+      width: 300px;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-interactive-area:hover .envelope-card {
+      transform: scale(1.03);
+    }
+
+    .click-here-indicator {
+      position: absolute;
+      bottom: -15px;
+      right: 20px;
+      text-align: center;
+      color: var(--text-dark);
+    }
+
+    .arrow-draw {
+      font-size: 1.8rem;
+      transform: rotate(-15deg);
+      display: block;
+    }
+
+    .click-txt {
+      font-family: var(--font-casual);
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    .bottom-decor-row {
+      width: 100%;
+      position: relative;
+    }
+
+    .pooh-bottom-left { 
+      width: 200px; 
+    }
+
+    /* Panal inferior derecho */
+    .honeycomb-bottom-right { 
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 200px;
+      height: auto;
+      bottom: -30px;
+    }
+
+    /*=======
+    sobre sube y baja
+    =======================*/
+    @keyframes flotarSobre {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .envelope-card {
+      animation: flotarSobre 3s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       Latido / Parpadeo para la flecha de "Click aquí"
+    ========================================================================*/
+    @keyframes pulsoClick {
+      0%, 100% { transform: rotate(-15deg) scale(1); opacity: 1; }
+      50% { transform: rotate(-15deg) scale(1.15); opacity: 0.85; }
+    }
+
+    .arrow-draw {
+      animation: pulsoClick 1.8s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       Entrada suave para toda la pantalla (Aparición al cargar)
+       ==============================================================*/
+    @keyframes entradaSuave {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title-header-container, .envelope-interactive-area {
+      animation: entradaSuave 1.2s ease-out forwards;
+    }
+
+    /* ==========================================================================
+       Para el panal inferior derecho: Apariencia de miel pesada o "respiración"
+       ==============================================================*/
+    @keyframes pulsoPanal {
+      0%, 100% {
+        transform: translateY(30px) scale(1);
+      }
+      50% {
+        transform: translateY(30px) scale(1.04);
+      }
+    }
+
+    .honeycomb-bottom-right {
+      animation: pulsoPanal 6s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       Para el Pooh acostado: Respiración o parpadeo/brillo sutil
+       ==============================================================*/
+    @keyframes respiracionPooh {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .pooh-bottom-left {
+      animation: respiracionPooh 3.5s ease-in-out infinite;
+      filter: drop-shadow(0px 0px 8px rgba(255, 193, 7, 0.4));
+      transition: filter 0.3s ease;
+    }
+
+    /* ==========================================================================
+       PANAL INFERIOR DERECHO CON IMÁGENES ESPECÍFICAS
+       ========================================================================== */
+
+    /* PANTALLA 1: Imagen "panalabajo" agrandada y empujada más abajo */
+    #pantalla1 .honeycomb-bottom-right {
+      position: absolute !important;
+      bottom: -30px !important;
+      right: 0 !important;
+      top: auto !important;
+      width: 210px !important;
+      height: auto !important;
+      z-index: 5;
+      display: block !important;
+      animation: flotacionPooh 4s ease-in-out infinite;
+    }
+
+    /* PANTALLA 2: Imagen "panal3" posicionada más abajo */
+    #pantalla2 .honeycomb-bottom-right {
+      position: absolute !important;
+      bottom: -100px !important;
+      right: 0 !important;
+      top: auto !important;
+      width: 130px !important;
+      z-index: 5;
+      display: block !important;
+    }
+
+    /* ==========================================================================
+       PANTALLA 2: CÓDIGO CONSOLIDADO CON ANIMACIONES Y POSICIONES CORRECTAS
+       ========================================================================== */
+
+    /* 1. DEFINICIÓN DE ANIMACIONES */
+    @keyframes entradaPantalla2 {
+      from { opacity: 0; transform: scale(0.96) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes flotacionPooh {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes balanceoColmena {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    @keyframes respiracionSobre {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    @keyframes pulsoPuntero {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.08); }
+    }
+
+    /* 2. ESTILOS Y POSICIONES DE LOS ELEMENTOS */
+    #pantalla2 {
+      position: relative;
+      background-image: url('fondo-portada.png'), url('fondo-portada.jpg');
+      background-size: cover;
+      background-position: center;
+      justify-content: space-between;
+      padding: 0 0 10px 0;
+      overflow: hidden;
+      animation: entradaPantalla2 1.2s ease-out forwards;
+    }
+
+    .top-full-honeycomb {
+      width: 100%;
+      display: block;
+    }
+
+    .beehive-tree-right {
+      position: absolute;
+      top: 120px !important;
+      right: 0px !important;
+      width: 100px !important;
+      transform-origin: top center;
+      animation: balanceoColmena 4s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    .open-envelope-container {
+      position: relative;
+      cursor: pointer;
+      width: 320px !important;
+      margin: 40px auto 20px auto;
+      animation: respiracionSobre 3.5s ease-in-out infinite;
+    }
+
+    .open-envelope-img {
+      width: 100% !important;
+      height: auto;
+      display: block;
+    }
+
+    /* ANIMACIÓN DE SERPENTEO PARA LA ABEJA (PANTALLA 2) */
+    @keyframes serpenteoAbeja {
+      0% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      25% {
+        transform: translate(30px, -15px) rotate(8deg);
+      }
+      50% {
+        transform: translate(0px, 10px) rotate(-5deg);
+      }
+      75% {
+        transform: translate(-30px, -15px) rotate(-8deg);
+      }
+      100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+    }
+
+    #pantalla2 .bee-flight-trail {
+      position: absolute;
+      top: -45px;
+      left: 0;
+      width: 100px;
+      z-index: 7;
+      animation: serpenteoAbeja 3s ease-in-out infinite;
+    }
+
+    .pooh-peeking-right {
+      position: absolute;
+      right: -24px !important;
+      bottom: 60px !important;
+      width: 90px !important;
+      animation: flotacionPooh 3s ease-in-out infinite;
+      z-index: 6;
+    }
+
+    .toca-detalles-btn {
+      position: absolute;
+      top: 85% !important;
+      left: 70% !important;
+      transform: translate(-50%, -50%);
+      width: 160px !important;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.2s ease;
+    }
+
+    .toca-detalles-btn:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .click-here-pointer-p2 {
+      text-align: center;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.8);
+      padding: 5px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      animation: pulsoPuntero 1.8s ease-in-out infinite;
+    }
+
+    .honeycomb-bottom-right {
+      position: absolute !important;
+      bottom: -100px !important;
+      right: 0 !important;
+      top: auto !important;
+      width: 130px;
+      z-index: 5;
+    }
+
+    /* ==========================================================================
+       PANTALLA 3: INVITACIÓN ARCH DESIGN
+       ========================================================================== */
+    #pantalla3 {
+      position: relative;
+      background-image: url('fondo.png');
+      background-size: cover;
+      background-position: center;
+      padding: 30px 10px 15px 10px;
+      overflow: hidden;
+    }
+
+    .pantalla-3 {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .decor-honey-top {
+      position: absolute !important;
+      top: -33px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 50vw !important;
+      max-width: 100vw !important;
+      height: auto !important;
+      display: block !important;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .main-golden-arch {
+      position: relative;
+      width: 82% !important;
+      margin: 0 auto;
+      padding: 70px 15px 25px 15px !important; 
+      border: 3px solid var(--gold-accent);
+      border-radius: 160px 160px 20px 20px;
+      background-color: rgba(255, 253, 240, 0.95);
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      z-index: 1; 
+    }
+
+    .main-golden-arch::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      border: 1px dashed var(--gold-accent);
+      border-radius: 152px 152px 14px 14px;
+      background-image: url('fondo-portada.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0; 
+      pointer-events: none;
+    }
+
+    .main-golden-arch > * {
+      position: relative;
+      z-index: 2; 
+    }
+
+    .intro-phrase {
+      font-family: 'Georgia', serif;
+      font-size: 0.85rem !important;
+      color: #8c6d31;
+      font-weight: 700;
+      text-align: center !important;
+      width: 90% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      margin-top: 10px !important;
+      margin-bottom: 10px !important;
+      line-height: 1.3 !important;
+      position: relative !important;
+      z-index: 5 !important;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+    .main-golden-arch .main-title-baby {
+      font-family: 'Great Vibes', cursive !important; 
+      font-size: 2.8rem !important; 
+      font-weight: 400 !important;
+      text-transform: none !important;
+      color: #A24822 !important; 
+      -webkit-text-stroke: 0px transparent !important;
+      filter: drop-shadow(0px 0px 10px #fbdc3f) 
+              drop-shadow(0px 0px 18px #fbdc3f) !important;
+      margin-top: 5px !important;
+      margin-bottom: 5px !important;
+      padding: 0 !important;
+      text-align: center !important;
+      display: block !important;
+      background: none !important;
+      -webkit-text-fill-color: #8c531b !important;
+      -webkit-background-clip: initial !important;
+    }
+
+    .pooh-cloud-wrapper {
+      position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      margin: 15px 0 !important;
+    }
+
+    .img-pooh-cloud { 
+      width: 170px !important;
+      height: auto !important;
+      display: block !important;
+      margin: 0 auto !important;
+    }
+
+    .img-bee-small {
+      position: absolute !important;
+      top: 65% !important; 
+      transform: translateY(-60%) !important;
+      left: calc(50% + 75px) !important; 
+      width: 70px !important; 
+      height: auto !important;
+      z-index: 10 !important;
+      pointer-events: none;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+    .baby-name-highlight {
+      font-family: 'Lilita One', 'Impact', sans-serif !important; 
+      font-size: 2.3rem !important; 
+      font-weight: 599 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 1.5px !important;
+      color: #f8bb38 !important; 
+      text-shadow: 
+        -1px 1px 2px rgba(0, 0, 0, 0.6),
+        -2px 2px 3px rgba(0, 0, 0, 0.4),
+        -3px 3px 4px rgba(0, 0, 0, 0.2) !important;
+      -webkit-text-stroke: 0.1px #000000 !important;
+      margin: 12px 0 !important;
+      text-align: center !important;
+      display: block !important;
+      background: none !important;
+      -webkit-text-fill-color: #f8bb38 !important;
+      -webkit-background-clip: initial !important;
+    }
+
+    .parents-section { 
+      margin: 20px 0; 
+      text-align: center;
+    }
+
+    .parents-arch-frame {
+      width: 150px !important;
+      height: 190px !important;
+      margin: 10px auto !important;
+      border-radius: 75px 75px 0 0 !important;
+      overflow: hidden;
+      border: 3px solid var(--gold-accent);
+    }
+
+    .parents-arch-frame img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+    }
+
+    .parents-label { 
+      font-family: var(--font-handwriting); 
+      font-size: 2.2rem !important;
+      color: #A24822; 
+      margin-bottom: 5px !important;
+    }
+
+    .parents-names { 
+      font-family: var(--font-serif); 
+      font-size: 1.3rem !important;
+      color: #A24822; 
+      font-weight: 700; 
+      letter-spacing: 0.5px;
+    }
+
+    .event-datetime-banner {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 25px 10px;
+      margin: 25px 0;
+      background-color: transparent !important;
+      border: none !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .event-datetime-banner::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 0;
+      width: 100%;
+      height: 35px;
+      background-image: url('arriba.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .event-datetime-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 0;
+      width: 100%;
+      height: 35px;
+      background-image: url('abajo.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .dt-big-num { 
+      font-family: 'Playfair Display', 'Didot', 'Georgia', serif !important; 
+      font-size: 2.8rem !important; 
+      font-weight: 300 !important;
+      color: #1a1a1a !important; 
+      line-height: 1 !important;
+      -webkit-text-stroke: 0px !important;
+    }
+
+    .dt-line { 
+      width: 0.8px !important;
+      height: 45px !important; 
+      background-color: #2b2b2b !important; 
+      opacity: 0.5;
+    }
+
+    .dt-day, 
+    .dt-month, 
+    .dt-label, 
+    .dt-time { 
+      font-family: 'Playfair Display', 'Didot', 'Georgia', serif !important; 
+      font-weight: 300 !important;
+      color: #2b2b2b !important; 
+      letter-spacing: 0.5px !important;
+      -webkit-text-stroke: 0px !important;
+    }
+
+    .dt-day, .dt-month { 
+      font-size: 1rem !important; 
+    }
+
+    .dt-label { 
+      font-size: 0.95rem !important; 
+    }
+
+    .dt-time { 
+      font-size: 0.85rem !important; 
+    }
+
+    .pooh-center-container {
+      width: 100% !important;
+      text-align: center !important;
+      margin: 10px 0 !important; 
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+
+    .pooh-center-img {
+      width: 320px !important;
+      height: auto !important;
+      max-width: 100% !important;
+      display: block !important;
+      margin: 0 auto !important;
+    }
+
+    .countdown-block { 
+      margin: 15px 0; 
+      position: relative !important;
+      z-index: 5 !important;
+    }
+
+    .countdown-heading { 
+      font-size: 1.1rem !important;
+      color: #b84a39; 
+      margin-bottom: 8px; 
+      font-weight: bold; 
+    }
+
+    .timer-cards-row { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 10px !important;
+    }
+
+    .time-card { 
+      width: 65px !important;
+      padding: 10px 0 !important;
+      border-radius: 10px !important; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .c-green  { background-color: #a2bf67 !important; color: #385723 !important; }
+    .c-pink   { background-color: #fff29e !important; color: #c65911 !important; }
+    .c-yellow { background-color: #fbc65a !important; color: #833c0c !important; }
+    .c-red    { background-color: #c9a14a !important; color: #b85450 !important; }
+
+    .t-val { 
+      font-size: 1.6rem !important;
+      font-weight: bold; 
+      display: block; 
+    }
+
+    .t-lbl { 
+      font-size: 0.75rem !important;
+      font-weight: 700; 
+      text-transform: uppercase; 
+    }
+
+    .ultrasound-dual-container {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 15px !important;
+      width: 95% !important;
+      margin: 20px auto !important;
+    }
+
+    .ultrasound-item {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .reception-full-arch {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 380px !important;
+      margin: 15px auto 0 auto !important;
+      box-sizing: border-box !important;
+    }
+
+    .arch-orange-top {
+      position: relative !important;
+      background-color: #f6b352 !important;
+      width: 100% !important;
+      min-height: 300px !important;
+      padding: 30px 15px 75px 15px !important; 
+      text-align: center !important;
+      border-radius: 120px 120px 0 0 !important; 
+      box-sizing: border-box !important;
+    }
+
+    .reception-title {
+      font-family: 'Playfair Display', 'Georgia', serif !important;
+      font-size: 2.1rem !important;
+      color: #7d3706 !important;
+      font-weight: 700 !important;
+      margin-top: 0 !important;
+      margin-bottom: 4px !important;
+    }
+
+    .reception-address {
+      font-family: 'Georgia', serif !important;
+      font-size: 0.8rem !important;
+      color: #612d06 !important;
+      line-height: 1.25 !important;
+      margin-bottom: 12px !important;
+    }
+
+    .map-card-wrapper {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      position: relative !important;
+    }
+
+    .map-frame {
+      width: 190px !important;
+      height: 95px !important;
+      border: 2px solid #FFF !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12) !important;
+      overflow: hidden !important;
+      border-radius: 4px !important;
+    }
+
+    .map-frame img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+
+    .btn-mapa-gold {
+      margin-top: 8px !important;
+      background: linear-gradient(180deg, #ffe0a3 0%, #d89033 100%) !important;
+      color: #522603 !important;
+      font-family: 'Georgia', serif !important;
+      font-size: 0.8rem !important;
+      font-weight: bold !important;
+      padding: 3px 22px !important;
+      border-radius: 20px !important;
+      border: 1.5px solid #FFF !important;
+      text-decoration: none !important;
+      display: inline-block !important;
+      z-index: 5 !important;
+    }
+
+    .arch-blue-bottom {
+      position: relative !important;
+      background-color: #bde0e3 !important;
+      width: 100% !important;
+      min-height: 320px !important;
+      margin-left: auto !important;
+      margin-top: -50px !important;       
+      padding: 25px 12px 80px 12px !important;
+      text-align: center !important;
+      border-radius: 90px 90px 0 0 !important;
+      box-sizing: border-box !important;
+      z-index: 2 !important;
+    }
+
+    .pass-time-row {
+      display: flex !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      margin-bottom: 10px !important;
+      position: relative !important;
+      min-height: 60px !important;
+    }
+
+    .time-box {
+      position: absolute !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      z-index: 5 !important;
+    }
+
+    .pass-box {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      margin-top: -45px !important;        
+      transform: translateX(-10px) !important; 
+      z-index: 6 !important;
+    }
+
+    .pass-label {
+      background-color: #c0905e !important;
+      color: #FFF !important;
+      font-family: 'Georgia', serif !important;
+      font-size: 0.90rem !important;
+      padding: 2px 8px !important;
+      border-radius: 10px !important;
+      margin-bottom: 2px !important;
+      white-space: nowrap !important;
+    }
+
+    .pass-number {
+      background: linear-gradient(135deg, #b88651 0%, #8c5a2b 100%) !important;
+      color: #ffebaa !important;
+      font-size: 2.2rem !important;
+      font-weight: bold !important;
+      width: 52px !important;
+      height: 52px !important;
+      border-radius: 12px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15) !important;
+    }
+
+    .clock-icon {
+      width: 55px !important;
+      height: 55px !important;
+    }
+
+    .time-label {
+      font-family: 'Georgia', serif !important;
+      color: #5c3311 !important;
+      font-size: 1.00rem !important;
+      font-weight: bold !important;
+      margin-top: 2px !important;
+    }
+
+    .envelope-row {
+      position: relative !important;
+      margin: 1px 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+
+    .envelope-img {
+      width: 40px !important;
+      height: auto !important;
+    }
+
+    .bees-path-img {
+      position: absolute !important;
+      left: -5px !important;
+      top: -250px !important;
+      width: 40px !important;
+      height: auto !important;
+      pointer-events: none !important;
+    }
+
+    .confirmation-title {
+      font-family: 'Playfair Display', 'Georgia', serif !important;
+      color: #7d3706 !important;
+      font-size: 1.15rem !important;
+      font-weight: bold !important;
+      margin-top: 0 !important;
+      margin-bottom: 4px !important;
+    }
+
+    .confirmation-text {
+      font-family: 'Georgia', serif !important;
+      font-style: italic !important;
+      font-size: 0.72rem !important;
+      color: #4a2c11 !important;
+      line-height: 1.35 !important;
+      margin-bottom: 12px !important;
+      padding: 0 4px !important;
+    }
+
+    .buttons-stack {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 7px !important;
+      align-items: center !important;
+      position: relative !important;
+      z-index: 10 !important;
+    }
+
+    .btn-glass {
+      width: 90% !important;
+      max-width: 190px !important;
+      min-height: 30px !important;
+      background: rgba(255, 255, 255, 0.6) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+      border-radius: 20px !important;
+      padding: 5px 10px !important;
+      font-family: 'Georgia', serif !important;
+      font-size: 0.72rem !important;
+      color: #7d3706 !important;
+      font-weight: bold !important;
+      cursor: pointer !important;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+    }
+
+    .btn-glass.btn-decline {
+      color: #8b2525 !important;
+    }
+
+    .abejas {
+      position: absolute !important;
+      top: -1200px !important;              
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 300px !important;
+      height: auto !important;
+      z-index: 1 !important;              
+      pointer-events: none !important;
+    }
+
+    .pooh-cloud-wrapper,
+    .img-pooh-cloud,
+    .parents-section,
+    .parents-arch-frame,
+    .pooh-center-container,
+    .pooh-center-img,
+    .countdown-block,
+    .timer-cards-row,
+    .time-card {
+      position: relative !important;
+      z-index: 5 !important;
+    }
+
+    .ultrasound-dual-container,
+    .ultrasound-item,
+    .ultrasound-item img,
+    img[src*="ultrasonido"] {
+      position: relative !important;
+      z-index: 10 !important;
+    }
+
+    .img-decor-panal {
+      position: absolute !important;
+      top: -50px !important;
+      left: -10px !important;
+      width: 130px !important;
+      height: auto !important;
+      z-index: 3 !important;
+      pointer-events: none !important;
+    }
+
+    .img-decor-colmena {
+      position: absolute !important;
+      top: -45px !important;
+      right: -15px !important;
+      width: 90px !important;
+      height: auto !important;
+      z-index: 3 !important;
+      pointer-events: none !important;
+    }
+
+    .img-decor-vuelo-top {
+      position: absolute !important;
+      top: 10px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: 70px !important;
+      height: auto !important;
+      z-index: 3 !important;
+      pointer-events: none !important;
+    }
+
+    .img-pooh-peeking {
+      position: absolute !important;
+      top: -20px !important;
+      right: -25px !important;
+      width: 85px !important;
+      height: auto !important;
+      z-index: 4 !important;
+      pointer-events: none !important;
+    }
+
+    .img-green-leaves {
+      position: absolute !important;
+      top: -40px !important;
+      right: -10px !important;
+      width: 80px !important;
+      height: auto !important;
+      z-index: 2 !important;
+      pointer-events: none !important;
+      transform: rotate(-40deg) !important;
+    }
+
+    .arch-blue-bottom {
+      position: relative !important;
+      z-index: 3 !important;
+    }
+
+    .arch-orange-top {
+      position: relative !important;
+      z-index: 1 !important;
+    }
+
+.img-pooh-balloon {
+  position: absolute !important;
+  bottom: 23px !important; /* Aumentado de 0px a 80px para subirlo */
+  left: -45px !important;
+  width: 140px !important;
+  height: auto !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+.img-pooh-sitting {
+  position: absolute !important;
+  bottom: 75px !important; /* Aumentado de -5px a 75px para subirlo */
+  right: -10px !important;
+  width: 75px !important;
+  height: auto !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   ANIMACIONES MEDIANTE PROPIEDADES INDEPENDIENTES (SIN CONFLICCIÓN)
+   ========================================================================== */
+
+/* 1. Miel Superior */
+@keyframes animMiel {
+  0%, 100% { scale: 1 1; }
+  50% { scale: 1 1.08; }
+}
+.decor-honey-top {
+  animation: animMiel 4s ease-in-out infinite !important;
+  transform-origin: top center !important;
+}
+
+/* 2. Pooh en la Nube */
+@keyframes animNube {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+.img-pooh-cloud {
+  animation: animNube 3.5s ease-in-out infinite !important;
+}
+
+/* 3. Abeja Pequeña */
+@keyframes animAbeja {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 4px -6px; rotate: 10deg; }
+}
+.img-bee-small {
+  animation: animAbeja 2.5s ease-in-out infinite !important;
+}
+
+/* 4. Pooh Central */
+@keyframes animPoohCentral {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: 2deg; }
+  75% { rotate: -2deg; }
+}
+.pooh-center-img {
+  animation: animPoohCentral 4s ease-in-out infinite !important;
+  transform-origin: bottom center !important;
+}
+
+/* 5. Panal Izquierdo */
+@keyframes animPanalIzq {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 4deg; }
+}
+.img-decor-panal {
+  animation: animPanalIzq 5s ease-in-out infinite !important;
+  transform-origin: top left !important;
+}
+
+/* 6. Colmena Derecha */
+@keyframes animColmenaDer {
+  0%, 100% { rotate: 4deg; }
+  50% { rotate: -4deg; }
+}
+.img-decor-colmena {
+  animation: animColmenaDer 4s ease-in-out infinite !important;
+  transform-origin: top right !important;
+}
+
+/* 7. Abejas Vuelo Top */
+@keyframes animVueloTop {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.08; }
+}
+.img-decor-vuelo-top {
+  animation: animVueloTop 3s ease-in-out infinite !important;
+}
+
+/* 8. Pooh Asomado (Mapa) */
+@keyframes animPoohPeeking {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.06; }
+}
+.img-pooh-peeking {
+  animation: animPoohPeeking 3s ease-in-out infinite !important;
+}
+
+/* 9. Reloj de Recepción */
+@keyframes animReloj {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.12; }
+}
+.clock-icon {
+  animation: animReloj 2s ease-in-out infinite !important;
+}
+
+/* 10. Sobre de Confirmación */
+.envelope-img {
+  animation: animNube 3s ease-in-out infinite !important;
+}
+
+/* 11. Pooh con Globo */
+@keyframes animGlobo {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.img-pooh-balloon {
+  animation: animGlobo 3.5s ease-in-out infinite !important;
+}
+
+/* 12. Pooh Sentado */
+@keyframes animPoohSentado {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.04; }
+}
+.img-pooh-sitting {
+  animation: animPoohSentado 4s ease-in-out infinite !important;
+}
+
+/* Contenedor del footer en Pantalla 3 */
+.pantalla3-footer-link {
+  text-align: center !important;
+  margin-top: 25px !important;
+  margin-bottom: 15px !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Texto indicativo */
+.info-touch-text {
+  font-family: 'Georgia', serif !important;
+  font-size: 0.75rem !important;
+  color: #7d3706 !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  margin-bottom: 8px !important;
+}
+
+/* ==========================================================================
+   FOOTER ANCLADO AL FONDO CON ALINEACIÓN HORIZONTAL (LOGO IZQ | TEXTO DER)
+   ========================================================================== */
+
+/* Contenedor principal anclado al fondo */
+.pantalla3-footer-link {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  
+  /* --- ESTAS LÍNEAS PEGAN EL BLOQUE AL FONDO --- */
+  position: absolute !important;   /* Posicionamiento absoluto respecto al padre (pantalla3) */
+  bottom: 0px !important;         /* 0 píxeles de distancia del borde inferior */
+  left: 0px !important;           /* Asegura que cubra todo el ancho desde la izquierda */
+  
+  /* --- AJUSTE DE ESPACIADO --- */
+  /* Reemplazamos margin-top por padding para dar un poco de aire por debajo */
+  margin-top: 0px !important;
+  padding-bottom: 10px !important; /* Separación sutil del borde físico del teléfono */
+  margin-bottom: 0px !important;
+  
+  /* --- CAPA --- */
+  z-index: 10 !important;         /* Queda por encima de las capas del fondo */
+}
+
+/* Enlace contenedor con flexbox para alinear de lado a lado */
+.footer-inline-container {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;           /* Separación entre el logo y el texto */
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+/* Imagen LOGO a la izquierda */
+.img-logo-footer {
+  width: 40px !important;         /* Modifica este valor para cambiar el tamaño del logo */
+  height: auto !important;
+  display: block !important;
+  transition: transform 0.2s ease !important;
+}
+
+/* Texto a la derecha */
+.info-touch-text {
+  font-family: 'Georgia', serif !important;
+  font-size: 0.5rem !important;    /* Modifica este valor para cambiar el tamaño de la letra */
+  color: #000000 !important;      /* Color del texto */
+  text-align: left !important;    /* Alineación de la letra hacia la izquierda */
+  line-height: 1.2 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+}
+
+/* Efecto al pasar el cursor */
+.footer-inline-container:hover .img-logo-footer {
+  transform: scale(1.08) !important;
+}
+
+/* Animación de pulso continuo sobre el logo */
+@keyframes pulsoLogoFooter {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.06; }
+}
+
+.anim-pulso-logo {
+  animation: pulsoLogoFooter 2.5s ease-in-out infinite !important;
+}
+
+    /* TRANSICIONES */
+    .hidden { display: none !important; }
+    .fade-out { opacity: 0; transition: opacity 0.4s ease; }
+    .fade-in { animation: fadeIn 0.4s ease forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BOTÓN MÚSICA -->
+  <button class="floating-music-btn" onclick="toggleAudio()">
+    <i id="musicIcon" class="fa-solid fa-volume-xmark"></i>
+  </button>
+
+  <audio id="audio1" loop src="audio1.aac"></audio>
+  <audio id="audio2" loop src="audio2.mp4"></audio>
+
+  <!-- ===================================================================
+       PASO 1: PORTADA SOBRE CERRADO
+       =================================================================== -->
+  <section id="pantalla1" class="viewport-frame">
+    <div class="top-decor-row">
+      <img src="panalarriba.png" class="top-left-honeycomb" alt="Panal">
+      <img src="abejita.png" class="top-right-bee" alt="Abeja">
+    </div>
+
+    <div class="title-header-container">
+      <h1 class="main-title-baby">Mi Baby Shower</h1>
+      <h2 class="subtitle-name">Henry Antonio</h2>
+    </div>
+
+    <div class="envelope-interactive-area" onclick="irAPantalla2()">
+      <img src="sobre.png" alt="Sobre Cerrado" class="envelope-card">
+      <div class="click-here-indicator">
+      </div>
+    </div>
+
+    <div class="bottom-decor-row">
+      <img src="dormido.png" class="pooh-bottom-left" alt="Winnie Pooh">
+      <img src="panalabajo.png" class="honeycomb-bottom-right" alt="Colmena">
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PASO 2: SOBRE ABIERTO
+       =================================================================== -->
+  <section id="pantalla2" class="viewport-frame hidden">
+    <div style="position: relative; width: 100%;">
+      <img src="panal3.png" class="top-full-honeycomb" alt="Panal Banner">
+      <img src="colmena-rama.png" class="beehive-tree-right" alt="Colmena">
+    </div>
+
+    <div class="open-envelope-container">
+      <img src="abeja.png" class="bee-flight-trail" alt="Abeja Volando">
+      <img src="sobre-abierto-ultrasonido.png" class="open-envelope-img" alt="Sobre Abierto">
+      <img src="pooh-asomandose.png" class="pooh-peeking-right" alt="Pooh Asomado">
+      
+      <!-- IMAGEN AÑADIDA CON EL CLIC -->
+      <img src="detalles.png" class="toca-detalles-btn" onclick="irAPantalla3()" alt="Toca para ver los detalles">
+    </div>
+
+    <img src="panal3.png" style="transform: rotate(180deg); width:100%;" alt="Panal Inferior">
+  </section>
+
+  <!-- ===================================================================
+       PASO 3: INVITACIÓN COMPLETA
+       =================================================================== -->
+  <section id="pantalla3" class="viewport-frame hidden">
+    <div class="screen3-outer-bg">
+      <div class="main-golden-arch">
+        
+        <img src="miel-chorreando.png" alt="Miel" class="decor-honey-top">
+        
+        <p class="intro-phrase">La dulce espera está por terminar, te invito a:</p>
+        <h1 class="main-title-baby">Mi Baby Shower</h1>
+        
+        <div class="pooh-cloud-wrapper">
+          <img src="dormido.png" alt="Winnie Pooh" class="img-pooh-cloud">
+          <img src="abeja2.png" alt="Abeja" class="img-bee-small">
+        </div>
+
+        <h2 class="baby-name-highlight">HENRY ANTONIO</h2>
+
+        <!-- PADRES -->
+        <div class="parents-section">
+          <div class="parents-arch-frame">
+            <img src="papas.png" alt="Antonio & Fernanda">
+          </div>
+          <p class="parents-label">Mis Papis</p>
+          <p class="parents-names">ANTONIO & FERNANDA</p>
+        </div>
+
+        <!-- FECHA -->
+        <div class="event-datetime-banner">
+          <div>
+            <span class="dt-big-num">31</span>
+          </div>
+          <div class="dt-line"></div>
+          <div style="text-align: center;">
+            <div class="dt-day">Domingo</div>
+            <div class="dt-month">Enero</div>
+          </div>
+          <div class="dt-line"></div>
+          <div style="text-align: center;">
+            <div class="dt-label">Hora</div>
+            <div class="dt-time">16:00 hrs</div>
+          </div>
+        </div>
+
+        <!-- IMAGEN DE POOH EN EL CENTRO -->
+        <div class="pooh-center-container">
+          <img src="pooh-apoyado.png" alt="Winnie the Pooh" class="pooh-center-img">
+        </div>
+
+        <!-- REGRESIVA -->
+        <div class="countdown-block">
+          <h3 class="countdown-heading">¿Cuánto falta?</h3>
+          <div class="timer-cards-row">
+            <div class="time-card c-green"><span id="cd-days" class="t-val">00</span><span class="t-lbl">DÍAS</span></div>
+            <span>:</span>
+            <div class="time-card c-yellow"><span id="cd-hours" class="t-val">00</span><span class="t-lbl">HORAS</span></div>
+            <span>:</span>
+            <div class="time-card c-pink"><span id="cd-minutes" class="t-val">00</span><span class="t-lbl">MINUTOS</span></div>
+            <span>:</span>
+            <div class="time-card c-red"><span id="cd-seconds" class="t-val">00</span><span class="t-lbl">SEGUNDOS</span></div>
+          </div>
+        </div>
+
+        <!-- Contenedor de Ultrasonido y Segunda Imagen -->
+        <div class="images-overlap-wrapper">
+          <img src="ultrasonido.png" alt="Ultrasonido" class="img-ultrasound-centered">
+
+          <!-- PATRÓN CONTINUO DE ABEJAS -->
+          <div class="abejas"></div>
+          <img src="abejas.png" alt="abejas" class="abejas">
+
+          <!-- ===================================================================
+               BLOQUE CONTINUO: RECEPCIÓN Y CONFIRMACIÓN
+               =================================================================== -->
+          <div class="card-mobile-wrapper">
+            <div class="reception-full-arch">
+
+              <!-- IMÁGENES FLOTANTES SUPERIORES (DECORACIÓN) -->
+              <img src="panal.png" alt="Panal" class="img-decor-panal">
+              <img src="colmena.png" alt="Colmena" class="img-decor-colmena">
+              <img src="abejacorazon.png" alt="Abejas Vuelo" class="img-decor-vuelo-top">
+
+              <!-- ARCO SUPERIOR (NARANJA / MOSTAZA) -->
+              <div class="arch-orange-top">
+                <h2 class="reception-title">Recepción</h2>
+                <p class="reception-address">
+                  C. Ignacio Zaragoza 42,<br>
+                  Centro, 96700 Minatitlán, Ver.
+                </p>
+
+                <!-- MAPA -->
+                <div class="map-card-wrapper">
+                  <div class="map-frame">
+                    <img src="mapa.png" alt="Mapa de ubicación">
+                  </div>
+                  <!-- POOH ASOMADO A LA DERECHA -->
+                  <img src="pooh-asomandose.png" alt="Pooh Asomado" class="img-pooh-peeking">
+                  <a href="https://maps.app.goo.gl/B4fRKqPYqfGz7WHb7" target="_blank" class="btn-mapa-gold">MAPA</a>
+                </div>
+              </div>
+
+              <!-- ARCO INFERIOR (AZUL PASTEL) -->
+              <div class="arch-blue-bottom">
+
+                <!-- HOJAS VERDES LATERALES -->
+                <img src="hojaderecha.png" alt="Hojas Verdes" class="img-green-leaves">
+
+<!-- ENCABEZADO: PASES Y RELOJ -->
+<div class="pass-time-row">
+  <!-- Pase a la izquierda -->
+  <div class="pass-box">
+    <span class="pass-label">Invitación para:</span>
+    <div class="pass-number" id="passBadge">2</div>
+  </div>
+
+                  <!-- Hora en el centro -->
+                  <div class="time-box">
+                    <img src="reloj.png" alt="Reloj" class="clock-icon">
+                    <span class="time-label">16:00 P.M</span>
+                  </div>
+                </div>
+
+                <!-- SOBRE DE CARTA Y TRAYECTORIA DE ABEJAS -->
+                <div class="envelope-row">
+                  <img src="icono-carta.png" alt="Sobre" class="envelope-img">
+                  <img src="abejacadena.png" alt="Trayectoria" class="bees-path-img">
+                </div>
+
+                <!-- MENSAJE DE CONFIRMACIÓN -->
+                <h3 class="confirmation-title">Confirmación</h3>
+                <p class="confirmation-text">
+                  Cada pequeño momento se vuelve más especial cuando se comparte con las personas que queremos. Nos llenaría de alegría contar con tu presencia para celebrar la dulce espera de nuestro bebé. Tu compañía será el mejor regalo para hacer de este día un recuerdo inolvidable.
+                </p>
+
+                <!-- BOTONES FUNCIONALES -->
+                <div class="buttons-stack">
+                  <button class="btn-glass" onclick="confirmarWhatsApp('Mama')">Confirmar asistencia Mamá</button>
+                  <button class="btn-glass" onclick="confirmarWhatsApp('Papa')">Confirmar asistencia Papá</button>
+                  <button class="btn-glass btn-decline" onclick="notificarInasistencia()">Notificar Inasistencia</button>
+                </div>
+
+                <!-- POOH CON GLOBO Y POOH SENTADO -->
+                <img src="globo.png" alt="Pooh con globo" class="img-pooh-balloon">
+                <img src="pooh-sentado-abajo.png" alt="Pooh sentado" class="img-pooh-sitting">
+
+<!-- Footer al fondo, debajo de pooh-globo y pooh-sentado -->
+<div class="pantalla3-footer-link">
+  <a href="https://www.instagram.com/imacaett/" target="_blank" rel="noopener noreferrer" class="footer-inline-container">
+    <img src="LOGO.png" alt="Logo" class="img-logo-footer anim-pulso-logo">
+    <span class="info-touch-text">para más información<br><strong>TOQUE AQUÍ</strong></span>
+  </a>
+</div>
+
+              </div> <!-- FIN ARCO AZUL -->
+
+            </div> <!-- FIN CONTENEDOR PRINCIPAL -->
+          </div> <!-- FIN MARCO MÓVIL -->
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LÓGICA DE CONTROL -->
+  <script>
+const params = new URLSearchParams(window.location.search);
+const passCount = parseInt(params.get('pase')) || 1; // 👈 Cambiado a 2
+document.getElementById('passBadge').innerText = passCount;
+
+    const audio1 = document.getElementById('audio1');
+    const audio2 = document.getElementById('audio2');
+    const musicIcon = document.getElementById('musicIcon');
+    let isPlaying = false;
+    let currentScreen = 1;
+
+    function toggleAudio() {
+      const activeAudio = (currentScreen === 3) ? audio2 : audio1;
+      if (isPlaying) {
+        activeAudio.pause();
+        musicIcon.className = "fa-solid fa-volume-xmark";
+      } else {
+        activeAudio.play().catch(e => console.log("Se requiere tocar la pantalla para sonar audio."));
+        musicIcon.className = "fa-solid fa-music";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function irAPantalla2() {
+      const p1 = document.getElementById('pantalla1');
+      const p2 = document.getElementById('pantalla2');
+
+      p1.classList.add('fade-out');
+      setTimeout(() => {
+        p1.classList.add('hidden');
+        p2.classList.remove('hidden');
+        p2.classList.add('fade-in');
+        currentScreen = 2;
+      }, 400);
+    }
+
+    function irAPantalla3() {
+      const p2 = document.getElementById('pantalla2');
+      const p3 = document.getElementById('pantalla3');
+
+      p2.classList.add('fade-out');
+      setTimeout(() => {
+        p2.classList.add('hidden');
+        p3.classList.remove('hidden');
+        p3.classList.add('fade-in');
+        
+        audio1.pause();
+        currentScreen = 3;
+        if (isPlaying) {
+          audio2.play().catch(e => {});
+        }
+      }, 400);
+    }
+
+// Cuenta regresiva: Domingo 31 de enero de 2027 a las 16:00 hrs
+    const targetDate = new Date('2027-01-31T16:00:00-06:00').getTime();
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff > 0) {
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').innerText = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').innerText = String(h).padStart(2, '0');
+        document.getElementById('cd-minutes').innerText = String(m).padStart(2, '0');
+        document.getElementById('cd-seconds').innerText = String(s).padStart(2, '0');
+      } else {
+        document.getElementById('cd-days').innerText = '00';
+        document.getElementById('cd-hours').innerText = '00';
+        document.getElementById('cd-minutes').innerText = '00';
+        document.getElementById('cd-seconds').innerText = '00';
+      }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    const phoneMama = "529221995274";
+    const phonePapa = "529222899667";
+
+    function confirmarWhatsApp(dest) {
+      const phone = (dest === 'Mama') ? phoneMama : phonePapa;
+      const msg = encodeURIComponent("¡Hola! Muchas gracias por la invitación. Con mucho gusto confirmo mi asistencia. Será un placer acompañarlos y celebrar con ustedes la próxima llegada de su bebé. ¡Nos vemos ese día!");
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+
+    function notificarInasistencia() {
+      const msg = encodeURIComponent("Agradezco mucho la invitación. En esta ocasión no podré acompañarlos. Les deseo lo mejor y muchas felicidades");
+      window.open(`https://wa.me/${phoneMama}?text=${msg}`, '_blank');
+    }
+
+
+    
+  </script>
+</body>
+</html>
